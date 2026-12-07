@@ -1,0 +1,35 @@
+[package]
+name = "pdigger-outdoors-viz"
+description = "egui views for the pDigger Outdoors SDK (a camera picture with the unit's boxes, the place from above, a 3-D scene of the place, an event feed, visit cards) and the pdigger-outdoors-viewer app, in the Craft look of storytold/texturecraft."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version = "1.95"
+readme = "README.md"
+keywords = ["pdigger", "outdoors", "egui", "viewer", "yard"]
+categories = ["visualization", "gui"]
+include = ["src/**/*.rs", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md"]
+
+[lib]
+name = "pdigger_outdoors_viz"
+
+[[bin]]
+name = "pdigger-outdoors-viewer"
+path = "src/bin/pdigger-outdoors-viewer.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+pdigger-outdoors-sdk = { workspace = true }
+egui = { workspace = true }
+eframe = { workspace = true, features = ["glow", "default_fonts", "x11", "wayland"] }
+tokio = { workspace = true, features = ["rt", "time", "sync", "macros"] }
+flate2 = { workspace = true }
+zune-jpeg = { workspace = true }
+
+[dev-dependencies]
+pdigger-outdoors-sdk = { workspace = true, features = ["testing"] }
+serde_json = { workspace = true }

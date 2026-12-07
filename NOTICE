@@ -1,0 +1,48 @@
+pDigger Outdoors SDK for Rust (pdigger-outdoors-sdk, pdigger-outdoors-viz)
+Copyright 2026 eprojac
+
+Licensed under the Apache License, Version 2.0 (see the LICENSE file).
+
+pdigger-outdoors-sdk depends on bytes (MIT), flate2, futures, log, reqwest, serde and serde_json (MIT or Apache-2.0)
+and tokio (MIT), which are downloaded separately and are not included here.
+
+pdigger-outdoors-viz also depends on egui and eframe (MIT or Apache-2.0) and zune-jpeg (MIT, Apache-2.0 or Zlib), which
+are downloaded separately and are not included here. docs/img holds pictures it draws of the synthetic recording
+fixtures/recordings/yard-synthetic.ndjson.
+
+pdigger-outdoors-viz vendors, with changes, source files of (the same files, with the same changes, as the pDigger
+Factory SDK's pdigger-factory-viz):
+
+  TextureCraft, https://github.com/storytold/texturecraft
+    revision 97f6b819846b40b1f7f5272858f643ca285068b9
+    crates/ui-egui/src/theme.rs -> crates/pdigger-outdoors-viz/src/craft/theme.rs
+
+  craft-libs (craft-ui), https://github.com/storytold/craft-libs
+    revision 390fe98b0dd3fb84db7c3af7cbd958db4e8cc585
+    crates/ui/src/theme/mod.rs (WidgetPalette) -> crates/pdigger-outdoors-viz/src/craft/theme.rs
+    crates/ui/src/buttons/mod.rs (IconButton)  -> crates/pdigger-outdoors-viz/src/craft/buttons.rs
+    crates/ui/src/layout/geometry.rs (split_rect) -> crates/pdigger-outdoors-viz/src/craft/split.rs
+
+  Copyright (c) 2026 ArtCraft Team and the TextureCraft and craft-libs contributors.
+  Licensed under either of the Apache License, Version 2.0 or the MIT license, at your option
+  (SPDX-License-Identifier: MIT OR Apache-2.0). Each vendored file names its source and its changes in its header.
+
+  The MIT license of those files:
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+    documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+    to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+    the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+    THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+    CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+    IN THE SOFTWARE.
+
+The pdigger-outdoors-viewer binary includes egui's default fonts (the epaint_default_fonts crate): Ubuntu-Light
+(Ubuntu Font Licence 1.0), Hack (MIT, Bitstream Vera licence), Noto Emoji (SIL Open Font License 1.1),
+emoji-icon-font (MIT) and egui-icons. Their licences are in that crate's fonts folder.

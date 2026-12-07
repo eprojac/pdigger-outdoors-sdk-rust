@@ -1,0 +1,7 @@
+/target
+/target-*
+*.profraw
+*.profdata
+lcov.info
+/scratch/
+.DS_Store

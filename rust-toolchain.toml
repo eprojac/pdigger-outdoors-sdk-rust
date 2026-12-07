@@ -1,0 +1,6 @@
+# The toolchain the test image uses (rust:1.100.0-bookworm). The SDK builds with Rust 1.88 and later, the views
+# (pdigger-outdoors-viz, egui 0.37) with Rust 1.95 and later.
+[toolchain]
+channel = "1.100.0"
+components = ["rustfmt", "clippy", "llvm-tools-preview"]
+profile = "minimal"

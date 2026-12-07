@@ -1,0 +1,9 @@
+target
+target-*
+.git
+.github
+**/*.profraw
+**/*.profdata
+lcov.info
+scratch
+**/.DS_Store

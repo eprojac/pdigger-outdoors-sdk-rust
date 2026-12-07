@@ -1,0 +1,42 @@
+# syntax=docker/dockerfile:1
+# The test image: pinned toolchain, cargo-llvm-cov, every dependency fetched and compiled while the image is built, so
+# that `docker run --network none` runs the tests, the coverage gate, the golden tests, the documents' programs and the
+# examples without any network.
+#
+#   docker build -t pdigger-outdoors-sdk-rust-test -f Dockerfile.test .
+#   docker run --rm --network none pdigger-outdoors-sdk-rust-test
+#
+# (`make test` does both.)
+FROM rust:1.100.0-bookworm@sha256:ade39a710ef85f3506cffcfec3e8a24ba090badef1dff2fb798f71d878833fea AS toolchain
+# Line tables only (file and line in a backtrace, no variables): with full debug information the image is many times
+# larger. Set here, the build and `docker run` use the same profile, so nothing is rebuilt.
+ENV CARGO_TERM_COLOR=never \
+    CARGO_INCREMENTAL=0 \
+    CARGO_BUILD_JOBS=4 \
+    CARGO_PROFILE_DEV_DEBUG=line-tables-only
+RUN rustup component add llvm-tools-preview clippy rustfmt \
+ && cargo install cargo-llvm-cov --version 0.9.1 --locked -j 4 \
+ && rm -rf /usr/local/cargo/registry/src /usr/local/cargo/registry/cache
+
+# Dependencies first, with stub sources, so a source change does not rebuild them.
+FROM toolchain AS deps
+WORKDIR /src
+COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
+COPY crates/pdigger-outdoors-sdk/Cargo.toml crates/pdigger-outdoors-sdk/Cargo.toml
+COPY crates/pdigger-outdoors-viz/Cargo.toml crates/pdigger-outdoors-viz/Cargo.toml
+COPY scripts/stub-sources.sh scripts/stub-sources.sh
+RUN sh scripts/stub-sources.sh \
+ && cargo fetch --locked \
+ && cargo llvm-cov --workspace --all-targets --all-features --locked --no-report -- --list > /dev/null \
+ && cargo clippy --workspace --all-targets --all-features --locked -q \
+ && cargo build --workspace --all-features --locked --example parity -q
+
+FROM deps AS test
+COPY . .
+# Touch the crate's files so that cargo rebuilds them over the stubs (dependencies stay cached).
+# The hub's check of all languages runs this image's `parity` program, so that is built too.
+RUN find crates -name '*.rs' -exec touch {} + \
+ && cargo llvm-cov --workspace --all-targets --all-features --locked --no-report -- --list > /dev/null \
+ && cargo build --workspace --all-features --locked --example parity -q
+ENV CARGO_NET_OFFLINE=true
+CMD ["sh", "scripts/test.sh"]

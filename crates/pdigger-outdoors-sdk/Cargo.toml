@@ -1,0 +1,43 @@
+[package]
+name = "pdigger-outdoors-sdk"
+description = "Rust SDK of the pDigger Outdoors unit: ask a yard unit what is in the yard now and what was there before. Plain-English reports, live data that resumes, recordings, a fake unit for tests."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version = "1.88"
+readme = "../../README.md"
+keywords = ["pdigger", "outdoors", "yard", "sdk", "sse"]
+categories = ["api-bindings", "asynchronous", "computer-vision"]
+include = ["src/**/*.rs", "src/picture.jpg", "LICENSE", "NOTICE", "CHANGELOG.md"]
+
+[lib]
+name = "pdigger_outdoors_sdk"
+
+[lints]
+workspace = true
+
+[features]
+default = ["blocking"]
+# The `blocking` module: simple mode with plain calls that wait for their answer (it has its own small runtime).
+blocking = ["tokio/rt-multi-thread"]
+# The `testing` module: FakeUnit, a unit inside your process that needs no network.
+testing = []
+
+[dependencies]
+tokio = { workspace = true, features = ["rt", "time"] }
+reqwest = { workspace = true, features = ["rustls"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+futures = { workspace = true }
+flate2 = { workspace = true }
+bytes = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+pdigger-outdoors-sdk = { path = ".", features = ["testing"] }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "sync", "macros", "test-util", "net", "io-util"] }
+
+[package.metadata.docs.rs]
+all-features = true

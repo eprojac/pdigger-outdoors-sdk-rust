@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["crates/pdigger-outdoors-sdk", "crates/pdigger-outdoors-viz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/eprojac/pdigger-outdoors-sdk-rust"
+authors = ["eprojac"]
+
+[workspace.dependencies]
+pdigger-outdoors-sdk = { path = "crates/pdigger-outdoors-sdk", version = "0.1.0", default-features = false }
+tokio = { version = "1.54", default-features = false }
+reqwest = { version = "0.13", default-features = false }
+serde = { version = "1", default-features = false, features = ["std"] }
+# float_roundtrip: every number reads as the nearest double, as in the other languages.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+futures = { version = "0.3", default-features = false, features = ["std", "async-await"] }
+flate2 = "1"
+bytes = "1"
+log = "0.4"
+# The views (pdigger-outdoors-viz): the same egui and eframe as the pDigger Factory SDK's viewer, and a JPEG decoder for
+# the unit's pictures.
+egui = { version = "0.37", default-features = false, features = ["default_fonts"] }
+eframe = { version = "0.37", default-features = false }
+zune-jpeg = "0.5"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.dev.package."*"]
+opt-level = 1

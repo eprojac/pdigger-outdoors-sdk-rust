@@ -1,0 +1,2 @@
+# The tests compare files byte for byte (goldens, fixtures, MANIFEST.json's sha256): no line-ending conversion.
+* -text
